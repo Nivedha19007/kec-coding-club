@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects - KEC Coding Club</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+/* ===== BODY ===== */
+body{
+  background:linear-gradient(to bottom,#0d1b2a,#0a1422);
+  color:#fff;
+  padding-top:85px; /* space for fixed navbar */
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  width:85%;
+  margin:auto;
+  padding:60px 0;
+}
+
+/* -------- HEADER -------- */
+.projects-header{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.projects-header h1{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+.projects-header p{
+  font-size:18px;
+  color:#9fb3c8;
+}
+
+/* -------- PROJECT CARD -------- */
+.project{
+  background:#1a2638;
+  border-radius:12px;
+  padding:40px;
+  margin-bottom:40px;
+  display:grid;
+  grid-template-columns: 40% 60%;
+  align-items:center;
+  gap:40px;
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+
+/* hover */
+.project:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(145deg, #1b2b40, #142033);
+}
+
+.project-title{
+  font-size:39px;
+  font-weight:600;
+}
+
+.project-content h3{
+  margin-bottom:10px;
+  font-size:21px;
+}
+
+.project-content p{
+  font-size:19px;
+  color:#b7c6d9;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+/* features */
+.features{
+  margin-bottom:15px;
+}
+
+.features li{
+  font-size:18px;
+  color:#9fb3c8;
+  margin-bottom:6px;
+  list-style:none;
+}
+
+.features li::before{
+  content:"✔ ";
+  color:#00e0ff;
+}
+
+/* -------- BUTTON -------- */
+.github-btn{
+  display:inline-block;
+  padding:8px 16px;
+  background:#23344d;
+  color:#fff;
+  border-radius:6px;
+  font-size:17px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.github-btn:hover{
+  background:#00e0ff;
+  color:#000;
+}
+
+/* -------- COLORS -------- */
+.todo{ color:#00e0ff; }
+.weather{ color:#38f9a9; }
+.portfolio{ color:#ffbf00; }
+.gallery{ color:#b026ff; }
+
+/* -------- FOOTER -------- */
+footer{
+  text-align:center;
+  padding:30px 0;
+  border-top:1px solid rgba(255,255,255,0.08);
+  color:#9fb3c8;
+  font-size:14px;
+}
+
+/* ===== NAVBAR ===== */
+.main-header{
+  position: fixed;
+  top:0;
+  width:100%;
+  background:#0f2438;
+  z-index:1000;
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 20px;
+  position: relative;
+}
+
+/* Logo */
+.logo{
+  color:white;
+  font-weight:700;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Center Links */
+.nav-links{
+  display:flex;
+  gap:30px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.nav-links a{
+  color:#cbd5e1;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+
+.nav-links a:hover{
+  color:#00e0c6;
+}
+
+/* Button */
+.login-btn{
+  background:#00e0c6;
+  padding:8px 18px;
+  border-radius:8px;
+  color:black;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.login-btn:hover{
+  opacity:0.85;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .project{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .project-title{
+    margin-bottom:20px;
+  }
+
+  /* navbar fix */
+  .nav-links{
+    position:static;
+    transform:none;
+    justify-content:center;
+    margin-top:10px;
+    flex-wrap: wrap; /* prevents overflow */
+  }
+
+  .nav-container{
+    flex-direction:column;
+    gap:10px;
+  }
+}
+</style>
+
+</style>
+</head>
+
+<body>
+  <!-- ===== Modern Navbar (NO LIST STYLE) ===== -->
+<header class="main-header">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <div class="logo" onclick="location.href='index.html'" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logo.jfif" alt="KEC Coding Club Logo" style="height: 40px; width: auto;">
+            KEC Coding Club
+        </div>
+
+        <!-- Center Links -->
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <!-- Right Button -->
+        <a href="login.html" class="login-btn">Login / Get Started</a>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="projects-header">
+    <h1>Club Projects</h1>
+    <p>Explore the innovative projects built by our members.</p>
+  </div>
+
+  <!-- Project 1 -->
+  <div class="project">
+    <div class="project-title todo">To-Do List</div>
+    <div class="project-content">
+      <h3>Simple To-Do List</h3>
+      <p>A lightweight task management app that allows users to add, delete and mark tasks as complete.</p>
+      <ul class="features">
+        <li>Add and organize daily tasks</li>
+        <li>Mark tasks as complete</li>
+        <li>Remove completed tasks</li>
+      </ul>
+      <a href="#" class="github-btn">View on GitHub</a>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project">
+    <div class="project-title weather">Weather App</div>
+    <div class="project-content">
+      <h3>Weather App</h3>
+      <p>Provides real-time weather updates by fetching data from an external API with a clean UI.</p>
+      <ul class="features">
+        <li>Search weather by city</li>
+        <li>Shows temperature & conditions</li>
+        <li>Responsive design</li>
+      </ul>
+      <a href="#" class="github-btn">View on GitHub</a>
+    </div>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project">
+    <div class="project-title portfolio">Portfolio</div>
+    <div class="project-content">
+      <h3>Portfolio Website</h3>
+      <p>A modern, responsive portfolio template for students and developers.</p>
+      <ul class="features">
+        <li>Customizable sections</li>
+        <li>Mobile-friendly layout</li>
+        <li>Smooth scrolling</li>
+      </ul>
+      <a href="#" class="github-btn">View on GitHub</a>
+    </div>
+  </div>
+
+  <!-- Project 4 -->
+  <div class="project">
+    <div class="project-title gallery">Event Gallery</div>
+    <div class="project-content">
+      <h3>Club Event Gallery</h3>
+      <p>An interactive gallery to showcase event photos and activities.</p>
+      <ul class="features">
+        <li>Image grid layout</li>
+        <li>Lightbox preview</li>
+        <li>Category filter</li>
+      </ul>
+      <a href="#" class="github-btn">View on GitHub</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 KEC Coding Club. All Rights Reserved.<br>
+  Developed with ❤️ by the KEC Coding Club community.
+</footer>
+
+</body>
+</html>

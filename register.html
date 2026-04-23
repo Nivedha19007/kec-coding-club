@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Event Registration | Coding Club</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#0b1c2d;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Form container */
+.form-box{
+    background:#16263a;
+    border-radius:10px;
+    padding:35px;
+    margin-top:80px;
+}
+
+/* Inputs */
+.form-control{
+    background:#223a55;
+    border:none;
+    color:white;
+}
+
+.form-control:focus{
+    background:#223a55;
+    color:white;
+    box-shadow:none;
+}
+
+/* Buttons */
+.btn-submit{
+    background:#00e0c6;
+    color:black;
+    width:100%;
+    cursor:pointer;
+}
+
+.btn-back{
+    background:#2d3e55;
+    color:white;
+    width:100%;
+    cursor:pointer;
+}
+
+/* remove hover effects */
+button, a{
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <div class="form-box">
+
+        <h3 class="text-center mb-4" id="eventTitle">
+            Event Registration
+        </h3>
+
+        <div id="alertPlaceholder"></div>
+
+        <form id="registrationForm" novalidate>
+
+            <div class="mb-3">
+                <label class="mb-1" for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" type="text" class="form-control" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="mb-1" for="email">Email Address</label>
+                <input id="email" name="email" type="email" class="form-control" required>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="mb-1" for="department">Department</label>
+                <input id="department" name="department" type="text" class="form-control" required>
+                <div class="invalid-feedback">Please enter your department.</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="mb-1" for="yearOfStudy">Year of Study</label>
+                <select id="yearOfStudy" name="yearOfStudy" class="form-control" required>
+                    <option value="">Choose...</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+                <div class="invalid-feedback">Please select your year of study.</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="mb-1" for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" class="form-control" required>
+                <div class="invalid-feedback">Please enter your phone number.</div>
+            </div>
+
+            <button type="submit" class="btn btn-submit mb-3">
+                Submit Registration
+            </button>
+
+            <a href="events.html" class="btn btn-back">
+                Back to Events
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Auto show event name and validation -->
+<script>
+const params = new URLSearchParams(window.location.search);
+const eventName = params.get("event");
+
+if (eventName) {
+    document.getElementById("eventTitle").innerText = "Register for " + eventName;
+}
+
+const form = document.getElementById('registrationForm');
+const alertPlaceholder = document.getElementById('alertPlaceholder');
+const emailInput = document.getElementById('email');
+
+function validateEmailDomain(value) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailPattern.test(value);
+}
+
+emailInput.addEventListener('input', function () {
+    emailInput.setCustomValidity('');
+});
+
+form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const emailValue = emailInput.value.trim();
+    if (emailValue && !validateEmailDomain(emailValue)) {
+        emailInput.setCustomValidity('Please enter a valid email.');
+    } else {
+        emailInput.setCustomValidity('');
+    }
+
+    if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+    }
+
+    const alert = document.createElement('div');
+    alert.className = 'alert alert-success';
+    alert.role = 'alert';
+    alert.textContent = 'Registration submitted successfully!';
+
+    alertPlaceholder.innerHTML = '';
+    alertPlaceholder.appendChild(alert);
+
+    form.reset();
+    form.classList.remove('was-validated');
+});
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

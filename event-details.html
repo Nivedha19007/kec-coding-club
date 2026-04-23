@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Details</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body{
+        background:#0b1c2d;
+        color:white;
+        font-family:Arial;
+    }
+
+    .details-box{
+        background:#16263a;
+        padding:35px;
+        border-radius:10px;
+        margin-top:60px;
+    }
+
+    .btn-custom{
+        background:#00e0c6;
+        color:black;
+        cursor:pointer;
+    }
+
+    .btn-back{
+        background:#2d3e55;
+        color:white;
+        cursor:pointer;
+    }
+
+    ul{
+        line-height:30px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container col-md-8">
+
+    <div class="details-box">
+
+        <h2 id="title"></h2>
+        <p id="date" class="text-secondary"></p>
+        <span id="type" class="badge bg-info mb-3"></span>
+
+        <hr>
+
+        <p id="description"></p>
+
+        <h5 class="mt-4">What you will learn:</h5>
+        <ul id="points"></ul>
+
+        <h5 class="mt-4">Venue:</h5>
+        <p id="venue"></p>
+
+        <h5>Coordinator:</h5>
+        <p id="contact"></p>
+
+        <div class="mt-4">
+            <a href="events.html" class="btn btn-back me-2">Back</a>
+            <a href="#" onclick="checkLogin()" class="btn btn-custom">Register</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+/* ========= EVENT DATABASE ========= */
+
+const events = {
+
+    1:{
+        title:"Introduction to Web Development",
+        date:"October 5, 2025",
+        type:"Workshop",
+        description:"A hands-on workshop covering the fundamentals of HTML, CSS, and JavaScript. Perfect for beginners starting web development.",
+        points:["HTML basics","CSS styling","Responsive layouts","JavaScript intro","Build your first website"],
+        venue:"Lab 2, CSE Block",
+        contact:"Prof. John – 9876543210"
+    },
+
+    2:{
+        title:"KEC Hackathon 2025",
+        date:"October 18–19, 2025",
+        type:"Competition",
+        description:"A 24-hour coding marathon where teams solve real-world problems and build innovative projects.",
+        points:["Team collaboration","Problem solving","Prototype building","Pitch presentation","Cash prizes"],
+        venue:"Main Auditorium",
+        contact:"Hackathon Committee – hack@club.com"
+    },
+
+    3:{
+        title:"Alumni Tech Talk: Life at FAANG",
+        date:"November 2, 2025",
+        type:"Seminar",
+        description:"Alumni share their journey working at top tech companies and guide students on career growth.",
+        points:["Career roadmap","Interview tips","Resume building","Industry experience","Q&A session"],
+        venue:"Seminar Hall A",
+        contact:"Alumni Cell – alumni@club.com"
+    },
+
+    4:{
+        title:"Code & Coffee Meetup",
+        date:"November 15, 2025",
+        type:"Meetup",
+        description:"Informal meetup to discuss ideas, collaborate on projects, and network with fellow coders.",
+        points:["Open discussions","Networking","Mini demos","Team formation","Fun activities"],
+        venue:"Club Room",
+        contact:"Club Core Team"
+    },
+
+    5:{
+        title:"Advanced React Patterns",
+        date:"November 22, 2025",
+        type:"Workshop",
+        description:"Deep dive into advanced React concepts like hooks, context, and state management.",
+        points:["Hooks mastery","Context API","Reusable components","Performance optimization","Real project build"],
+        venue:"Lab 4",
+        contact:"React Team Lead – react@club.com"
+    }
+};
+
+
+/* ========= LOAD EVENT BY ID ========= */
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id") || 1;
+
+const event = events[id];
+
+document.getElementById("title").innerText = event.title;
+document.getElementById("date").innerText = event.date;
+document.getElementById("type").innerText = event.type;
+document.getElementById("description").innerText = event.description;
+document.getElementById("venue").innerText = event.venue;
+document.getElementById("contact").innerText = event.contact;
+
+const list = document.getElementById("points");
+event.points.forEach(p=>{
+    const li = document.createElement("li");
+    li.innerText = p;
+    list.appendChild(li);
+});
+
+/* ========= CHECK LOGIN FUNCTION ========= */
+
+function checkLogin() {
+    if (localStorage.getItem("isLoggedIn") === "true") {
+        window.location.href = "register.html";
+    } else {
+        alert("Please login to register!");
+        window.location.href = "login.html";
+    }
+}
+</script>
+
+</body>
+</html>

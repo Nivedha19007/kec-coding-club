@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Contact | Coding Club</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#0b1c2d;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Section */
+.contact-section{
+    padding:90px 0;
+}
+
+/* Title */
+.title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.underline{
+    width:70px;
+    height:4px;
+    background:#00e0c6;
+    margin:12px auto;
+    border-radius:6px;
+}
+
+.subtitle{
+    color:#9fb3c8;
+}
+
+/* Cards */
+.contact-card{
+    background:#16263a;
+    padding:40px;
+    border-radius:12px;
+    border:1px solid #1f3a56;
+    height:100%;
+    transition:0.3s ease;
+    cursor:pointer;
+}
+
+/* Hover effect */
+.contact-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 18px rgba(0, 224, 198, 0.319);
+}
+
+/* Contact items */
+.info-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:22px;
+    color:#cfd8e3;
+}
+
+.info-item i{
+    color:#00e0c6;
+    font-size:18px;
+}
+
+/* Social icons */
+.social-icons{
+    display:flex;
+    gap:25px;
+    font-size:32px;
+    margin-top:25px;
+}
+
+.social-icons a{
+    color:#9fb3c8;
+    transition:0.25s;
+    cursor:pointer;
+}
+
+.social-icons a:hover{
+    color:#00e0c6;
+}
+
+.footer{
+    text-align:center;
+    margin-top:80px;
+    padding-top:20px;
+    border-top:1px solid #223b55;
+    color:#9fb3c8;
+}
+/* ===== NAVBAR ===== */
+
+body{
+    margin:0;
+    padding-top:85px; /* space for fixed navbar */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-header{
+  position: fixed;
+  top:0;
+  width:100%;
+  background:#0f2438;
+  z-index:1000;
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 20px;
+  position: relative;
+}
+
+/* Logo */
+.logo{
+  color:white;
+  font-weight:700;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Center Links */
+.nav-links{
+  display:flex;
+  gap:30px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.nav-links a{
+  color:#cbd5e1;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+
+.nav-links a:hover{
+  color:#00e0c6;
+}
+
+/* Button */
+.login-btn{
+  background:#00e0c6;
+  padding:8px 18px;
+  border-radius:8px;
+  color:black;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.login-btn:hover{
+  opacity:0.85;
+}
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        position: static;
+        transform: none;
+        justify-content: center;
+        margin-top: 10px;
+        flex-wrap: wrap; /* prevents overflow */
+    }
+}
+
+
+</style>
+</head>
+
+
+<body>
+    <!-- ===== Modern Navbar (NO LIST STYLE) ===== -->
+<header class="main-header">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <div class="logo" onclick="location.href='index.html'" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logo.jfif" alt="KEC Coding Club Logo" style="height: 40px; width: auto;">
+            KEC Coding Club
+        </div>
+
+        <!-- Center Links -->
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <!-- Right Button -->
+        <a href="login.html" class="login-btn">Login / Get Started</a>
+
+    </div>
+
+</header>
+
+
+<section class="contact-section container">
+
+    <!-- Heading -->
+    <div class="title">
+        <h2>Get In Touch</h2>
+        <div class="underline"></div>
+        <p class="subtitle">Have a question? We'd love to hear from you.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- Contact Info -->
+        <div class="col-lg-5 col-md-6">
+            <div class="contact-card">
+                <h4 class="mb-4">Contact Information</h4>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    codingclub@kongu.edu
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Kongu Engineering College, Perundurai,<br>
+                    Erode - 638060, Tamil Nadu
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Follow Us -->
+        <div class="col-lg-5 col-md-6">
+            <div class="contact-card text-center">
+                <h4>Follow Us</h4>
+
+                <div class="social-icons justify-content-center">
+
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+        © 2026 Coding Club. All Rights Reserved. <br>
+        Developed with ❤️ by the Coding Club community.
+    </div>
+
+</section>
+
+</body>
+</html>

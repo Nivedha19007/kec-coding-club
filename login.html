@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Login | Coding Club</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#0b1c2d;
+    font-family: Arial, Helvetica, sans-serif;
+    color:white;
+}
+
+/* Section */
+.login-section{
+    padding:80px 0;
+}
+
+/* Title */
+.title{
+    text-align:center;
+}
+
+.underline{
+    width:70px;
+    height:4px;
+    background:#00e0c6;
+    margin:10px auto 20px;
+    border-radius:5px;
+}
+
+/* Card */
+.form-card{
+    background:#16263a;
+    border-radius:12px;
+    padding:30px;
+    max-width:550px;
+    margin:auto;
+    border:1px solid #1f3a56;
+}
+
+/* Tabs */
+.tabs{
+    display:flex;
+    border-bottom:1px solid #2d3e55;
+    margin-bottom:25px;
+}
+
+.tab-btn{
+    flex:1;
+    background:none;
+    border:none;
+    color:#9fb3c8;
+    padding:10px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.tab-btn.active{
+    color:#00e0c6;
+    border-bottom:3px solid #00e0c6;
+}
+
+/* Inputs */
+.form-control, .form-select{
+    background:#0b1c2d;
+    border:1px solid #2d3e55;
+    color:white;
+}
+
+.form-control:focus, .form-select:focus{
+    box-shadow:none;
+    border-color:#00e0c6;
+}
+
+/* Button */
+.main-btn{
+    background:linear-gradient(90deg,#00e0c6,#32d583);
+    color:black;
+    font-weight:600;
+    border:none;
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* Hide forms */
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+
+<body>
+
+<section class="login-section container">
+
+    <!-- Title -->
+    <div class="title mb-4">
+        <h2>Login & Get Started</h2>
+        <div class="underline"></div>
+        <p class="text-secondary">
+            Access your member account or create a new one to get started.
+        </p>
+    </div>
+
+    <!-- Card -->
+    <div class="form-card">
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showLogin()">Login</button>
+            <button class="tab-btn" onclick="showRegister()">Get Started</button>
+        </div>
+
+        <!-- ================= LOGIN FORM ================= -->
+        <form id="loginForm">
+
+            <div class="mb-3">
+    <label class="form-label">Username (Email)</label>
+    <input type="email" class="form-control" id="loginEmail" required>
+    <small id="loginEmailError" style="color:red; display:none;">
+        Please enter a valid email (@kongu.edu only)
+    </small>
+</div>
+<div class="mb-3">
+    <label class="form-label">Password</label>
+
+    <div class="input-group">
+        <input type="password" class="form-control" id="loginPassword" required>
+        <button type="button"
+                class="btn btn-outline-secondary"
+                onclick="togglePassword('loginPassword', this)">👁</button>
+    </div>
+</div>
+
+
+
+            <button type="submit" class="main-btn">Login</button>
+
+        </form>
+
+
+        <!-- ================= REGISTER FORM ================= -->
+        <form id="registerForm" class="hidden">
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="regName" required>
+                <small id="nameError" style="color:red; display:none;"></small>
+            </div>
+
+            <div class="mb-3">
+    <label class="form-label">Email Address (@kongu.edu)</label>
+    <input type="email" class="form-control" id="registerEmail" required>
+    <small id="registerEmailError" style="color:red; display:none;">
+        Please enter a valid email (@kongu.edu only)
+    </small>
+</div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="regPhone" required>
+                <small id="phoneError" style="color:red; display:none;"></small>
+            </div>
+
+           <div class="mb-3">
+    <label class="form-label">Password</label>
+
+    <div class="input-group">
+        <input type="password" class="form-control" id="regPassword" required>
+        <button type="button"
+                class="btn btn-outline-secondary"
+                onclick="togglePassword('regPassword', this)">👁</button>
+    </div>
+    <small id="passwordError" style="color:red; display:none;"></small>
+</div>
+
+
+          <div class="mb-3">
+    <label class="form-label">Confirm Password</label>
+
+    <div class="input-group">
+        <input type="password" class="form-control" id="regConfirmPassword" required>
+        <button type="button"
+                class="btn btn-outline-secondary"
+                onclick="togglePassword('regConfirmPassword', this)">👁</button>
+    </div>
+    <small id="confirmError" style="color:red; display:none;"></small>
+</div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Department</label>
+                <select class="form-select">
+                    <option>Computer Science & Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Electronics & Communication</option>
+                    <option>Mechanical</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Year of Study</label>
+                <select class="form-select">
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                    <option>5th Year</option>
+                </select>
+            </div>
+
+            <button type="submit" class="main-btn">Submit</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- JS for switching -->
+<script>
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const tabs = document.querySelectorAll(".tab-btn");
+
+/* ===== TAB SWITCH ===== */
+function showLogin(){
+    loginForm.classList.remove("hidden");
+    registerForm.classList.add("hidden");
+    tabs[0].classList.add("active");
+    tabs[1].classList.remove("active");
+}
+
+function showRegister(){
+    registerForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+    tabs[1].classList.add("active");
+    tabs[0].classList.remove("active");
+}
+
+/* ===== VALIDATION FUNCTIONS ===== */
+const isValidEmail = (email) => /^[a-z0-9._%+-]+@kongu\.edu$/i.test(email);
+const isValidName = (name) => /^[A-Za-z ]{3,}$/.test(name);
+const isValidPhone = (phone) => /^[0-9]{10}$/.test(phone);
+const isStrongPassword = (pass) => /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{6,}$/.test(pass);
+
+/* ===== HELPER ===== */
+function showError(id, message) {
+    const el = document.getElementById(id);
+    el.innerText = message;
+    el.style.display = "block";
+}
+
+function hideError(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+/* ===== LIVE VALIDATION ===== */
+
+// Name
+document.getElementById("regName").addEventListener("input", e => {
+    isValidName(e.target.value) ? hideError("nameError")
+        : showError("nameError", "Only letters and spaces, min 50 chars");
+});
+
+// Phone
+document.getElementById("regPhone").addEventListener("input", e => {
+    isValidPhone(e.target.value) ? hideError("phoneError")
+        : showError("phoneError", "Enter 10 digit number");
+});
+
+// Email (Register)
+document.getElementById("registerEmail").addEventListener("input", e => {
+    isValidEmail(e.target.value) ? hideError("registerEmailError")
+        : showError("registerEmailError", "Please use \"@kongu.edu\" email only");
+});
+
+// Password
+document.getElementById("regPassword").addEventListener("input", e => {
+    isStrongPassword(e.target.value) ? hideError("passwordError")
+        : showError("passwordError", "Min 6 chars (include uppercase, lowercase, 0-9 and special characters)");
+});
+
+// Confirm Password
+document.getElementById("regConfirmPassword").addEventListener("input", () => {
+    const pass = document.getElementById("regPassword").value;
+    const confirm = document.getElementById("regConfirmPassword").value;
+
+    pass === confirm ? hideError("confirmError")
+        : showError("confirmError", "Passwords do not match");
+});
+
+// Login Email
+document.getElementById("loginEmail").addEventListener("input", e => {
+    isValidEmail(e.target.value) ? hideError("loginEmailError")
+        : showError("loginEmailError", "Please enter the valid email");
+});
+
+/* ===== SUBMIT VALIDATION ===== */
+
+registerForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    const name = regName.value.trim();
+    const email = registerEmail.value.trim();
+    const phone = regPhone.value.trim();
+    const pass = regPassword.value;
+    const confirm = regConfirmPassword.value;
+
+    if (!isValidName(name)) {
+        showError("nameError", "Invalid name");
+        valid = false;
+    }
+
+    if (!isValidEmail(email)) {
+        showError("registerEmailError", "Invalid email");
+        valid = false;
+    }
+
+    if (!isValidPhone(phone)) {
+        showError("phoneError", "Invalid phone");
+        valid = false;
+    }
+
+    if (!isStrongPassword(pass)) {
+        showError("passwordError", "Weak password");
+        valid = false;
+    }
+
+    if (pass !== confirm) {
+        showError("confirmError", "Passwords do not match");
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", pass);
+
+    showLogin();
+});
+
+/* LOGIN */
+loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = loginEmail.value.trim();
+    const pass = loginPassword.value;
+
+    let valid = true;
+
+    if (!isValidEmail(email)) {
+        showError("loginEmailError", "Invalid email");
+        valid = false;
+    }
+
+    if (pass.length < 6) {
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    if (
+        email === localStorage.getItem("userEmail") &&
+        pass === localStorage.getItem("userPassword")
+    ) {
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "index.html";
+    } else {
+        showError("loginEmailError", "Invalid credentials");
+    }
+});
+
+/* PASSWORD TOGGLE */
+function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

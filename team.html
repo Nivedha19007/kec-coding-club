@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Team | Coding Club</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#0b1c2d;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Section */
+.team-section{
+    padding:80px 0;
+}
+
+/* Heading */
+.title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.underline{
+    width:70px;
+    height:4px;
+    background:#00e0c6;
+    margin:10px auto;
+    border-radius:5px;
+}
+
+.subtitle{
+    color:#9fb3c8;
+}
+
+/* Cards */
+.team-card{
+    background:#16263a;
+    border-radius:12px;
+    padding:30px;
+    text-align:center;
+    border:1px solid #1f3a56;
+    transition:0.3s ease;
+    cursor:pointer;
+}
+
+/* Hover effect */
+.team-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 18px rgba(0, 224, 198, 0.218);
+}
+
+/* Circle initials */
+.avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:#0b1c2d;
+    border:2px solid #00e0c6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    font-weight:bold;
+    color:#00e0c6;
+    margin:0 auto 15px;
+}
+
+/* Text styles */
+.role{
+    color:#00e0c6;
+    font-weight:600;
+    font-size:14px;
+}
+
+.dept{
+    color:#9fb3c8;
+    font-size:13px;
+}
+
+.contact{
+    font-size:13px;
+    color:#9fb3c8;
+}
+
+hr{
+    border-color:#2d3e55;
+}
+
+a{
+    color:#9fb3c8;
+    text-decoration:none;
+}
+/* ===== NAVBAR ===== */
+
+body{
+    margin:0;
+    padding-top:85px; /* space for fixed navbar */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-header{
+  position: fixed;
+  top:0;
+  width:100%;
+  background:#0f2438;
+  z-index:1000;
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 20px;
+  position: relative;
+}
+
+/* Logo */
+.logo{
+  color:white;
+  font-weight:700;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Center Links */
+.nav-links{
+  display:flex;
+  gap:30px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.nav-links a{
+  color:#cbd5e1;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+
+.nav-links a:hover{
+  color:#00e0c6;
+}
+
+/* Button */
+.login-btn{
+  background:#00e0c6;
+  padding:8px 18px;
+  border-radius:8px;
+  color:black;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.login-btn:hover{
+  opacity:0.85;
+}
+
+  /* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        position: static;
+        transform: none;
+        justify-content: center;
+        margin-top: 10px;
+        flex-wrap: wrap; /* prevents overflow */
+    }
+}
+
+
+</style>
+</head>
+
+
+<body>
+    <!-- ===== Modern Navbar (NO LIST STYLE) ===== -->
+<header class="main-header">
+
+    <div class="nav-container">
+
+        <!-- Logo -->
+        <div class="logo" onclick="location.href='index.html'" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logo.jfif" alt="KEC Coding Club Logo" style="height: 40px; width: auto;">
+            KEC Coding Club
+        </div>
+
+        <!-- Center Links -->
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="events.html">Events</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <!-- Right Button -->
+        <a href="login.html" class="login-btn">Login / Get Started</a>
+
+    </div>
+
+</header>
+
+
+<section class="team-section container">
+
+    <!-- Heading -->
+    <div class="title">
+        <h2>Meet the Team</h2>
+        <div class="underline"></div>
+        <p class="subtitle">The driving force behind the Coding Club.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Member 1 -->
+        <div class="col-md-4">
+            <div class="team-card">
+                <div class="avatar">PS</div>
+                <h5>Priya Sharma</h5>
+                <div class="role">President</div>
+                <p class="dept">B.E. Computer Science (Final Year)</p>
+                <hr>
+                <div class="contact">✉ priya.cs@kongu.edu</div>
+                <div class="contact">📞 9876543210</div>
+            </div>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="col-md-4">
+            <div class="team-card">
+                <div class="avatar">AK</div>
+                <h5>Arjun Kumar</h5>
+                <div class="role">Vice President</div>
+                <p class="dept">B.Tech IT (Third Year)</p>
+                <hr>
+                <div class="contact">✉ arjun.it@kongu.edu</div>
+                <div class="contact">📞 9876543211</div>
+            </div>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="col-md-4">
+            <div class="team-card">
+                <div class="avatar">DR</div>
+                <h5>Divya Reddy</h5>
+                <div class="role">Secretary</div>
+                <p class="dept">B.E. ECE (Third Year)</p>
+                <hr>
+                <div class="contact">✉ divya.ec@kongu.edu</div>
+                <div class="contact">📞 9876543212</div>
+            </div>
+        </div>
+
+        <!-- Member 4 -->
+        <div class="col-md-4">
+            <div class="team-card">
+                <div class="avatar">RM</div>
+                <h5>Rohan Mehta</h5>
+                <div class="role">Events Head</div>
+                <p class="dept">B.E. CSE (Second Year)</p>
+                <hr>
+                <div class="contact">✉ rohan.cs@kongu.edu</div>
+                <div class="contact">📞 9876543213</div>
+            </div>
+        </div>
+
+        <!-- Member 5 -->
+        <div class="col-md-4">
+            <div class="team-card">
+                <div class="avatar">SP</div>
+                <h5>Sneha Patil</h5>
+                <div class="role">Technical Head</div>
+                <p class="dept">B.Tech IT (Second Year)</p>
+                <hr>
+                <div class="contact">✉ sneha.it@kongu.edu</div>
+                <div class="contact">📞 9876543214</div>
+            </div>
+        </div>
+
+        <!-- Member 6 -->
+        <div class="col-md-4">
+            <div class="team-card">
+                <div class="avatar">VS</div>
+                <h5>Vikram Singh</h5>
+                <div class="role">Marketing Head</div>
+                <p class="dept">B.E. Mech (Third Year)</p>
+                <hr>
+                <div class="contact">✉ vikram.mt@kongu.edu</div>
+                <div class="contact">📞 9876543215</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
+

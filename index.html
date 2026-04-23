@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KEC Coding Club</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #0d1b2a;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding-top: 70px; /* space for fixed navbar */
+        }
+        /* ===== NAVBAR ===== */
+
+body{
+    margin:0;
+    padding-top:85px; /* space for fixed navbar */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-header{
+  position: fixed;
+  top:0;
+  width:100%;
+  background:#0f2438;
+  z-index:1000;
+}
+
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 20px;
+  position: relative;
+}
+
+/* Logo */
+.logo{
+  color:white;
+  font-weight:700;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Center Links */
+.nav-links{
+  display:flex;
+  gap:30px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.nav-links a{
+  color:#cbd5e1;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.2s;
+}
+
+.nav-links a:hover{
+  color:#00e0c6;
+}
+
+/* Button */
+.login-btn{
+  background:#00e0c6;
+  padding:8px 18px;
+  border-radius:8px;
+  color:black;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.login-btn:hover{
+  opacity:0.85;
+}
+
+
+        .btn-custom {
+            background-color: #00d4ff;
+            color: rgb(211, 205, 205);
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            font-size: 20px;
+        }
+
+        .hero h1 span {
+            color: #1aa7c7;
+            font-size: 45px;
+            font-weight: 700;
+        }
+
+        .stat-card {
+            background-color: #1b263b;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            
+        }
+
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+
+        .card-custom {
+            background-color: #1b263b;
+            border: none;
+            border-radius: 12px;
+        }
+
+
+        .card-custom h4 {
+            font-weight: bold;
+        }
+
+        .footer {
+            background-color: #08131f;
+            padding: 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .highlight {
+            color: #00d4ff;
+        }
+
+        /* ===== Projects Section ===== */
+        .projects-section {
+            background-color: #0b1c2d;
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .section-heading h2 {
+            font-weight: 700;
+            font-size: 35px;
+
+        }
+
+        .section-heading .underline {
+            width: 80px;
+            height: 4px;
+            background: #5cc6b9;
+            margin: 10px auto 20px;
+            border-radius: 5px;
+        }
+
+        .section-heading p {
+            color: #9fb3c8;
+        }
+
+        /* Card Styling */
+        .project-card {
+            background-color: #16263a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s ease;
+            border: 1px solid #1f3a56;
+            height: 100%;
+        }
+
+        /* Top Title Area */
+        .project-title {
+            padding: 50px 20px;
+            font-size: 41px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Different Colors */
+        .title-todo { color: #00e0ff; }
+        .title-weather { color: #3cf2b2; }
+        .title-portfolio { color: #ffc107; }
+
+        /* Content Area */
+        .project-body {
+            padding: 25px;
+            color: white;
+        }
+
+        .project-body h5 {
+            font-weight: 600;
+        }
+
+        .project-body p {
+            color: #9fb3c8;
+            font-size: 16px;
+        }
+
+        /* Tech Badges */
+        .tech-badge {
+            background-color: #223a55;
+            color: #cbd5e1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 15px;
+            margin-right: 6px;
+        }
+
+        /* Button */
+        .project-btn {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #2d3e55;
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .project-btn:hover {
+            background-color: #00e0c6;
+            color: black;
+        }
+
+        /* ===== Hall of Fame Section ===== */
+        .hof-section {
+            background-color: #0b1c2d;
+            padding: 80px 0;
+        }
+
+        .hof-heading {
+            text-align: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .hof-heading h2 {
+            font-weight: 700;
+            font-size: 35px;
+        }
+
+        .hof-underline {
+            width: 70px;
+            height: 4px;
+            background: #00e0c6;
+            margin: 10px auto 20px;
+            border-radius: 5px;
+        }
+
+        .hof-heading p {
+            color: #9fb3c8;
+        }
+
+        /* Card Style */
+        .hof-card {
+            background-color: #1a2b40;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px solid #233a56;
+            height: 100%;
+        }
+
+        /* Circle Initial */
+        .hof-circle {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid #233a56;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            font-weight: bold;
+            color: #00f5d4;
+        }
+
+        /* Text Styling */
+        .hof-card h5 {
+            color: white;
+            font-weight: 600;
+        }
+
+        .hof-rank {
+            color: #00f5d4;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hof-event {
+            color: #9fb3c8;
+            font-size: 14px;
+        }
+
+        /* ===== Upcoming Events Section ===== */
+        .events-section {
+            background-color: #0b1c2d;
+            padding: 80px 0;
+        }
+
+        .events-heading {
+            text-align: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .events-heading h2 {
+            font-weight: 700;
+            font-size: 35px;
+        }
+
+        .events-underline {
+            width: 80px;
+            height: 4px;
+            background: #00e0c6;
+            margin: 10px auto 20px;
+            border-radius: 5px;
+        }
+
+        .events-heading p {
+            color: #9fb3c8;
+        }
+
+        /* Event Card */
+        .event-card {
+            background-color: #1a2b40;
+            border-radius: 15px;
+            padding: 40px 25px;
+            border: 1px solid #233a56;
+            height: 100%;
+        }
+
+        /* Big Title */
+        .event-big-title {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .workshop { color: #6cb4f4; }
+        .competition { color: #ff5c5c; }
+        .seminar { color: #6cb4f4; }
+
+        /* Small Tag */
+        .event-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 15px;
+            margin-bottom: 10px;
+            background-color: #223a55;
+            color: #cbd5e1;
+        }
+
+        .event-card h5 {
+            color: white;
+            font-weight: 600;
+        }
+
+        .event-card p {
+            color: #9fb3c8;
+            font-size: 14px;
+        }
+
+        .event-date {
+            color: #00e0c6;
+            margin: 15px 0;
+        }
+
+        /* Buttons */
+        .event-btn {
+            width: 100%;
+            background-color: #2d3e55;
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .view-all-btn {
+            margin-top: 40px;
+            background: linear-gradient(90deg, #00e0c6, #32d2a6);
+            color: rgb(58, 56, 56);
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            font-weight: 600;
+        }
+        /* =================================================
+   GLOBAL CARD HOVER EFFECT (applies to ALL boxes)
+   ================================================= */
+
+/* smooth animation for all */
+.stat-card,
+.project-card,
+.hof-card,
+.event-card,
+.card-custom{
+    transition: all 0.35s cubic-bezier(.4,0,.2,1);
+    cursor: pointer;
+}
+
+/* lift + glow + slight zoom */
+.stat-card:hover,
+.project-card:hover,
+.hof-card:hover,
+.event-card:hover,
+.card-custom:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+    border-color: #00e0c6;
+}
+
+
+
+/* project title highlight */
+.project-card:hover .project-title{
+    color: #00e0c6;
+}
+
+.project-card:hover .project-btn,
+.event-card:hover .event-btn{
+    background-color: #00e0c6;
+    color: black;
+}
+
+/* Responsive support */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 2rem; }
+    .hero { padding: 60px 16px; }
+    .project-title { padding: 35px 12px; font-size: 2rem; }
+}
+
+@media (max-width: 768px) {
+    .nav-container { flex-direction: column;
+        gap: 10px; }
+    .nav-links { position: static;
+        transform: none;
+        justify-content: center;
+        margin-top: 10px;
+        flex-wrap: wrap;}
+    .hero h1 { font-size: 1.8rem; }
+    .stat-card, .project-card, .hof-card, .event-card { padding: 15px; }
+}
+
+
+/* stat icon pop */
+.stat-card i{
+    transition: 0.3s;
+}
+
+.stat-card:hover i{
+    transform: scale(1.2);
+    color: #00e0c6;
+}
+
+/* hall of fame circle glow */
+.hof-circle{
+    transition: 0.3s;
+}
+
+.hof-card:hover .hof-circle{
+    border-color: #00e0c6;
+    box-shadow: 0 0 20px #00e0c680;
+}
+
+/* why join icons */
+.card-custom i{
+    transition: 0.3s;
+}
+
+.card-custom:hover i{
+    transform: scale(1.2);
+    color: #00e0c6;
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #0f2438;">
+    <div class="container">
+        <a class="navbar-brand" href="index.html" style="color: white; font-weight: 700; font-size: 20px; display: flex; align-items: center; gap: 10px;">
+            <img src="logo.jfif" alt="KEC Coding Club Logo" style="height: 40px; width: auto;">
+            KEC Coding Club
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html" style="color: #cbd5e1;">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" style="color: #cbd5e1;">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="projects.html" style="color: #cbd5e1;">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="events.html" style="color: #cbd5e1;">Events</a></li>
+                <li class="nav-item"><a class="nav-link" href="team.html" style="color: #cbd5e1;">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html" style="color: #cbd5e1;">Contact</a></li>
+            </ul>
+            <a href="login.html" id="authBtn" class="btn" style="background:#00e0c6; color:black; font-weight:600;">
+                Login / Get Started
+            </a>
+        </div>
+    </div>
+</nav>
+
+
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+    <div class="container">
+        <h1 style="font-size: 50px;">Code Your Way to <span>Innovation</span></h1>
+        <p class="mt-3">
+            Join Kongu Engineering College's most vibrant coding community.
+            Learn, build and grow with us.
+        </p>
+
+        <!-- Statistics -->
+        <div class="row mt-5">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <i class="bi bi-people fs-2 highlight"></i>
+                    <h3 class="mt-2">350</h3>
+                    <p>Active Members</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <i class="bi bi-calendar-event fs-2 highlight"></i>
+                    <h3 class="mt-2">50</h3>
+                    <p>Events Hosted</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <i class="bi bi-lightbulb fs-2 highlight"></i>
+                    <h3 class="mt-2">120</h3>
+                    <p>Projects Built</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6 mb-4">
+                <div class="stat-card">
+                    <i class="bi bi-code-slash fs-2 highlight"></i>
+                    <h3 class="mt-2">30</h3>
+                    <p>Expert Mentors</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+<section class="projects-section">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="section-heading mb-5">
+            <h2>Our Projects</h2>
+            <div class="underline"></div>
+            <p>A glimpse into what our members create and innovate.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- To-Do List -->
+            <div class="col-md-4">
+                <div class="project-card">
+                    <div class="project-title title-todo">
+                        To-Do List
+                    </div>
+                    <div class="project-body">
+                        <h5>Simple To-Do List</h5>
+                        <p>
+                            A beginner-friendly web app to manage daily tasks.
+                            Built with vanilla HTML, CSS, and JavaScript.
+                        </p>
+
+                        <span class="tech-badge">HTML</span>
+                        <span class="tech-badge">CSS</span>
+                        <span class="tech-badge">JavaScript</span>
+
+                        <a href="projects.html" class="btn btn-outline-info btn-sm">
+    Know More
+</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather App -->
+            <div class="col-md-4">
+                <div class="project-card">
+                    <div class="project-title title-weather">
+                        Weather App
+                    </div>
+                    <div class="project-body">
+                        <h5>Weather App</h5>
+                        <p>
+                            Fetches and displays current weather data for any city
+                            using a free weather API.
+                        </p>
+
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">API</span>
+                        <span class="tech-badge">HTML</span>
+
+                        <a href="projects.html" class="btn btn-outline-info btn-sm">
+    Know More
+</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio -->
+            <div class="col-md-4">
+                <div class="project-card">
+                    <div class="project-title title-portfolio">
+                        Portfolio
+                    </div>
+                    <div class="project-body">
+                        <h5>Portfolio Website</h5>
+                        <p>
+                            A personal portfolio template for students to showcase
+                            their skills and projects to recruiters.
+                        </p>
+
+                        <span class="tech-badge">HTML</span>
+                        <span class="tech-badge">TailwindCSS</span>
+
+                       <a href="projects.html" class="btn btn-outline-info btn-sm">
+    Know More
+</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= HALL OF FAME ================= -->
+<section class="hof-section">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="hof-heading mb-5">
+            <h2>Hall of Fame</h2>
+            <div class="hof-underline"></div>
+            <p>Celebrating our recent competition winners.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-md-3">
+                <div class="hof-card">
+                    <div class="hof-circle">KR</div>
+                    <h5>Karthik Raja</h5>
+                    <div class="hof-rank">1st Place</div>
+                    <div class="hof-event">KEC Hackathon 2025</div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-3">
+                <div class="hof-card">
+                    <div class="hof-circle">MK</div>
+                    <h5>Meena Kumari</h5>
+                    <div class="hof-rank">Winner</div>
+                    <div class="hof-event">Code Debugging Challenge</div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-3">
+                <div class="hof-card">
+                    <div class="hof-circle">TI</div>
+                    <h5>Team Innovators</h5>
+                    <div class="hof-rank">2nd Place</div>
+                    <div class="hof-event">KEC Hackathon 2025</div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-3">
+                <div class="hof-card">
+                    <div class="hof-circle">SK</div>
+                    <h5>Suresh Kumar</h5>
+                    <div class="hof-rank">Winner</div>
+                    <div class="hof-event">UI/UX Design Contest</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= UPCOMING EVENTS ================= -->
+<section class="events-section">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="events-heading mb-5">
+            <h2>Upcoming Events</h2>
+            <div class="events-underline"></div>
+            <p>Join us for workshops, competitions, and tech talks that will boost your coding skills</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Workshop -->
+            <div class="col-md-4">
+                <div class="event-card">
+                    <div class="event-big-title workshop">Workshop</div>
+
+                    <span class="event-tag">Workshop</span>
+                    <h5>Introduction to Web Development</h5>
+                    <p>
+                        A hands-on workshop covering the fundamentals of HTML, CSS, and JavaScript.
+                        Perfect for beginners!
+                    </p>
+
+                    <div class="event-date">October 5, 2025</div>
+
+                    <!-- Navigation to events.html -->
+                    <a href="events.html" class="event-btn">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Competition -->
+            <div class="col-md-4">
+                <div class="event-card">
+                    <div class="event-big-title competition">Competition</div>
+
+                    <span class="event-tag">Competition</span>
+                    <h5>KEC Hackathon 2025</h5>
+                    <p>
+                        A 24-hour coding marathon to build innovative solutions.
+                        Prizes worth ₹50,000!
+                    </p>
+
+                    <div class="event-date">October 18-19, 2025</div>
+
+                    <a href="events.html" class="event-btn">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Seminar -->
+            <div class="col-md-4">
+                <div class="event-card">
+                    <div class="event-big-title seminar">Seminar</div>
+
+                    <span class="event-tag">Seminar</span>
+                    <h5>Alumni Tech Talk: Life at a FAANG Company</h5>
+                    <p>
+                        Hear from our alumni working at top tech companies.
+                        Gain insights into their journey and career.
+                    </p>
+
+                    <div class="event-date">November 2, 2025</div>
+
+                    <a href="events.html" class="event-btn">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- View All Events Button -->
+        <a href="events.html" class="view-all-btn">
+            View All Events →
+        </a>
+
+    </div>
+</section>
+
+
+<!-- ================= WHY JOIN ================= -->
+<section class="container">
+    <h2 class="section-title">Why Join the KEC Coding Club?</h2>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card card-custom p-4 text-center">
+                <i class="bi bi-laptop fs-2 highlight"></i>
+                <h5 class="mt-3" style="color: white;">Skill Development</h5>
+                <p style="color: gray;">Improve programming through real projects.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card card-custom p-4 text-center">
+                <i class="bi bi-people fs-2 highlight"></i>
+                <h5 class="mt-3"style="color: white;">Community</h5>
+                <p style="color: gray;">Connect with passionate tech enthusiasts.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card card-custom p-4 text-center">
+                <i class="bi bi-trophy fs-2 highlight"></i>
+                <h5 class="mt-3" style="color: white;">Competitions</h5>
+                <p style="color: gray;">Participate in hackathons and coding contests.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<div class="footer">
+    <p>© 2026 KEC Coding Club (CT-PG). All Rights Reserved.</p>
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const authBtn = document.getElementById("authBtn");
+
+// ALWAYS show Login / Get Started
+authBtn.innerText = "Login / Get Started";
+
+// Optional: clear login state if you don't want logout at all
+localStorage.removeItem("isLoggedIn");
+</script>
+
+</body>
+</html>
